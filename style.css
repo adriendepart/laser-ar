@@ -27,7 +27,7 @@ button:disabled{opacity:.4}
 .code{font-size:64px;font-weight:800;letter-spacing:.2em;text-align:center;margin:0 0 4px}
 .players{list-style:none;padding:0;margin:18px 0 0}
 .players li{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-radius:10px;margin-bottom:6px}
-.dot{width:18px;height:18px;border-radius:50%;flex:none}
+.dot{width:28px;height:28px;border-radius:50%;flex:none;background:#2a3642 center/cover}
 .players .tag{margin-left:auto;color:var(--mut);font-size:13px}
 .hidden{display:none!important}
 
@@ -61,3 +61,23 @@ button:disabled{opacity:.4}
 #endBox ol{font-size:18px;padding-left:24px}
 #loading{position:absolute;inset:0;display:grid;place-items:center;background:#000;text-align:center;padding:24px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Photos d'identification */
+.shots .shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;background:var(--card);border:2px dashed #2a3642;padding:8px}
+.shot img{display:none;max-height:120px;max-width:100%;border-radius:8px;object-fit:contain}
+.shot.done{border:2px solid var(--ok)}
+.shot.done img{display:block}
+.shot.done span{font-size:13px;color:var(--ok)}
+.shot.done span::after{content:" ✓"}
+#snap{padding:0;background:#000;overflow:hidden}
+#snapCam,#snapOverlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#snapTitle{position:absolute;top:max(16px,env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:22px;font-weight:800;text-shadow:0 2px 6px #000}
+#snapMsg{position:absolute;top:calc(max(16px,env(safe-area-inset-top)) + 36px);left:16px;right:16px;text-align:center;text-shadow:0 1px 4px #000}
+.snapBar{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center}
+.snapBar button{background:rgba(20,28,36,.8)}
+.shutter{width:78px;height:78px;border-radius:50%;background:#fff!important;box-shadow:0 0 0 5px rgba(255,255,255,.35)}
+.shutter:disabled{opacity:.35}
+.dot.ph{background-size:cover;background-position:center}
+#trainBox{position:absolute;left:12px;right:12px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 124px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#trainBox button{background:rgba(20,28,36,.85);min-height:44px}
+#trainList{font-size:13px;text-shadow:0 1px 3px #000}

@@ -12,20 +12,17 @@
 <!-- ÉCRAN D'ACCUEIL -->
 <section id="home" class="screen on">
   <h1>Laser AR</h1>
-  <p class="sub">Laser game en réalité augmentée entre amis. Chaque joueur porte un t-shirt, un dossard ou un brassard d'une couleur vive unique.</p>
+  <p class="sub">Laser game en réalité augmentée entre amis. Avant chaque partie, chaque joueur est pris en photo de face et de dos : l'IA reconnaît ensuite qui tu touches.</p>
 
   <label for="name">Ton pseudo</label>
   <input id="name" maxlength="14" autocomplete="nickname" placeholder="Pseudo">
-
-  <label>Ta couleur (ce que tu portes)</label>
-  <div id="colors" class="colors"></div>
 
   <button id="btnCreate" class="big">Créer une partie</button>
   <div class="row">
     <input id="code" maxlength="4" placeholder="CODE" autocapitalize="characters">
     <button id="btnJoin">Rejoindre</button>
   </div>
-  <button id="btnTrain" class="ghost">Entraînement (tester la détection, sans réseau)</button>
+  <button id="btnTrain" class="ghost">Entraînement (tester la reconnaissance, sans réseau)</button>
   <p id="homeMsg" class="msg"></p>
   <p class="tiny">Joue dans un espace dégagé, regarde où tu marches, ne vise jamais quelqu'un qui ne joue pas.</p>
 </section>
@@ -35,6 +32,14 @@
   <p class="sub">Code de la partie</p>
   <div id="lobbyCode" class="code"></div>
   <p id="netState" class="tiny"></p>
+
+  <label>Tes photos d'identification</label>
+  <p class="tiny">Demande à un ami de te prendre en photo en entier, avec ton téléphone : une de face, une de dos. Garde la même tenue pendant la partie.</p>
+  <div class="row shots">
+    <button id="shotFront" class="shot"><img alt=""><span>Photo de face</span></button>
+    <button id="shotBack" class="shot"><img alt=""><span>Photo de dos</span></button>
+  </div>
+
   <div id="modeBox">
     <label>Mode</label>
     <div class="row">
@@ -52,6 +57,19 @@
   <button id="btnLeave" class="ghost">Quitter</button>
 </section>
 
+<!-- PRISE DE PHOTO -->
+<section id="snap" class="screen">
+  <video id="snapCam" playsinline muted autoplay></video>
+  <canvas id="snapOverlay"></canvas>
+  <div id="snapTitle"></div>
+  <div id="snapMsg"></div>
+  <div class="snapBar">
+    <button id="snapCancel">Annuler</button>
+    <button id="snapTake" class="shutter" aria-label="Prendre la photo"></button>
+    <button id="snapFlip">Retourner</button>
+  </div>
+</section>
+
 <!-- JEU -->
 <section id="game" class="screen">
   <video id="cam" playsinline muted autoplay></video>
@@ -66,6 +84,10 @@
   <div id="feed"></div>
   <div id="center"></div>
   <div id="score" class="hidden"></div>
+  <div id="trainBox" class="hidden">
+    <button id="btnLearn">Mémoriser la personne visée</button>
+    <div id="trainList"></div>
+  </div>
   <div id="controls">
     <button id="btnReload">Recharger</button>
     <button id="btnFire">FEU</button>
