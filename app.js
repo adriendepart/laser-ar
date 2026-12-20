@@ -6,7 +6,8 @@
 // Réseau : messages MQTT via un broker public (WebSocket sécurisé), pas de serveur à nous.
 
 import { FilesetResolver, ObjectDetector, ImageEmbedder } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/vision_bundle.mjs";
-import { WEAPONS, SECONDARIES, byId, weaponSVG, stats } from "./weapons.js";
+import { WEAPONS, SECONDARIES, byId, weaponImg, kind, stats } from "./weapons.js";
+import * as G3 from "./gun3d.js";
 
 // ---------- Réglages ----------
 const CFG = {
@@ -378,7 +379,7 @@ const cleanMode = m => (["ffa", "tdm", "elim"].includes(m) ? m : "ffa");
 // ---------- Équipement ----------
 function drawLoadout() {
   const card = (w, slot) => `<button class="wcard ${loadout[slot] === w.id ? "sel" : ""}" data-w="${w.id}" data-slot="${slot}">
-    ${weaponSVG(w)}<span><b>${w.name}</b><span class="cls">${w.cls} · ${w.mag} coups · ${{ auto: "automatique", semi: "semi-auto", bolt: "à verrou", pump: "à pompe" }[w.mode]}${w.scope ? " · lunette" : ""}</span>
+    ${weaponImg(w)}<span><b>${w.name}</b><span class="cls">${w.cls} · ${w.mag} coups · ${{ auto: "automatique", semi: "semi-auto", bolt: "à verrou", pump: "à pompe" }[w.mode]}${w.scope ? " · lunette" : ""}</span>
     <span class="bars">${stats(w).map(([k, v]) => `${k}<i style="--v:${Math.round(v * 100)}%"></i>`).join("")}</span></span></button>`;
   $("primList").innerHTML = WEAPONS.map(w => card(w, "prim")).join("");
   $("secList").innerHTML = SECONDARIES.map(w => card(w, "sec")).join("");
@@ -427,7 +428,7 @@ async function startGameScreen() {
   drawGun(); drawHud();
   if (!stream) {
     $("loading").classList.remove("hidden");
-    try { await loadVision(); await startCamera(); }
+    try { await loadVision(); await startCamera(); if (!g3ok) { await G3.init($("gun3d")); g3ok = true; } await drawGun(); }
     catch (e) { $("loading").textContent = "Impossible d'ouvrir la caméra ou l'IA : " + (e.message || e) + ". Autorise la caméra dans le navigateur, puis recharge la page."; return; }
     $("loading").classList.add("hidden");
     requestAnimationFrame(loop);
@@ -471,6 +472,7 @@ function loop(now) {
   if (detector && v.readyState >= 2 && now - lastDetect > CFG.detectEveryMs) { lastDetect = now; people = detectPeople(v); }
   // tir automatique tant que la détente est enfoncée
   if (triggerHeld) tryFire(now);
+  G3.render();
   // retour de la dispersion
   bloom = Math.max(0, bloom - 0.04);
   $("cross").style.setProperty("--g", Math.max(6, spread()) + "px");
@@ -509,6 +511,7 @@ function setAds(on) {
   gm.style.setProperty("--zoom", ads && w ? w.zoom : 1);
   gm.style.setProperty("--adsT", (w ? w.adsTime : .2) + "s");
   $("btnAds").classList.toggle("on", ads);
+  G3.setAds(ads, !!w?.scope, w?.adsTime);
   if (on && ads) sfx("ads");
 }
 $("btnAds").addEventListener("click", () => { unlockAudio(); setAds(!ads); });
@@ -519,7 +522,7 @@ function tryFire(now) {
   if (!running || !me.alive || swapping) return;
   if (reloadT) {
     // un fusil à pompe / revolver peut interrompre son rechargement s'il reste des cartouches
-    if (sl.mag > 0 && (w.mode === "pump")) { clearTimeout(reloadT); reloadT = null; $("weapon").classList.remove("reloading"); } else return;
+    if (sl.mag > 0 && (w.mode === "pump")) { clearTimeout(reloadT); reloadT = null; G3.cancelReload(); } else return;
   }
   if (now - lastShot < 60000 / w.rpm) return;
   if (w.mode !== "auto" && !triggerFresh) return;
@@ -535,8 +538,7 @@ function tryFire(now) {
 
 function shoot(w) {
   sfx("shot", w); navigator.vibrate?.(w.mode === "auto" ? 15 : 35);
-  const wp = $("weapon"); wp.classList.remove("kick"); void wp.offsetWidth; wp.classList.add("kick");
-  $("muzzle").classList.add("on"); setTimeout(() => $("muzzle").classList.remove("on"), 50);
+  G3.fire({ "Fusil de précision": 1.7, "Fusil à pompe": 1.5, "Revolver": 1.3, "Fusil tactique": 1.1, "Mitraillette": 0.55, "Pistolet": 0.8 }[w.cls] || 0.75);
   // impacts (plusieurs plombs pour le fusil à pompe)
   const boxes = screenBoxes(), cx = innerWidth / 2, cy = innerHeight / 2, r = spread();
   const hits = new Map();
@@ -603,24 +605,23 @@ function reload() {
   if (reloadT || swapping || sl.mag === w.mag || sl.reserve <= 0 || !me.alive) return;
   const t = (sl.mag > 0 ? w.tacReload : w.reload) * 1000;
   if (w.scope) setAds(false);
-  const wp = $("weapon"); wp.style.setProperty("--relT", t + "ms");
-  wp.classList.remove("reloading"); void wp.offsetWidth; wp.classList.add("reloading");
+  G3.reload(t);
   sfx("magout"); setTimeout(() => reloadT && sfx("magin"), t * 0.7);
   reloadT = setTimeout(() => {
     const need = w.mag - sl.mag, take = Math.min(need, sl.reserve);
     sl.mag += take; sl.reserve -= take; reloadT = null;
-    wp.classList.remove("reloading"); drawHud();
+    drawHud();
   }, t);
   drawHud();
 }
 function swap() {
   if (swapping || !me.alive || !running) return;
-  clearTimeout(reloadT); reloadT = null; $("weapon").classList.remove("reloading");
+  clearTimeout(reloadT); reloadT = null; G3.cancelReload();
   setAds(false); swapping = true;
-  const wp = $("weapon"); wp.classList.remove("swap"); void wp.offsetWidth; wp.classList.add("swap");
+  G3.swap();
   sfx("swap");
   setTimeout(() => { cur = 1 - cur; drawGun(); drawHud(); }, 250);
-  setTimeout(() => { swapping = false; wp.classList.remove("swap"); }, 500);
+  setTimeout(() => { swapping = false; }, 500);
 }
 
 function onHit(m, fromId) {
@@ -715,7 +716,12 @@ $("btnAgain").addEventListener("click", () => { if (isHost()) { send({ t: "start
 $("btnBack").addEventListener("click", () => { stopCamera(); show("lobby"); });
 
 // ---------- HUD ----------
-function drawGun() { if (slots.length) { $("gun").innerHTML = weaponSVG(W()); $("wName").textContent = W().name; } }
+let g3ok = false;
+async function drawGun() {
+  if (!slots.length) return;
+  $("wName").textContent = W().name;
+  if (g3ok) { try { await G3.show(W().id, kind(W())); } catch (e) { console.warn("Modèle 3D indisponible", e); } }
+}
 function drawHud() {
   $("hpFill").style.width = (me.hp / CFG.hp * 100) + "%";
   $("hpFill").style.background = me.hp > 50 ? "var(--ok)" : me.hp > 25 ? "#ffc53d" : "var(--acc)";

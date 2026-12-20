@@ -15,7 +15,7 @@ Le mode **Entraînement** permet de tester la reconnaissance sans réseau : vise
 ## Gameplay
 
 - **Équipement** : 6 armes principales (fusil d'assaut, mitraillette, fusil à pompe, fusil tactique à lunette, fusil de précision, mitrailleuse légère) et 2 secondaires (pistolet, revolver). Stats différentes : dégâts, cadence, portée, précision, maniabilité. Tout est dans `weapons.js`.
-- **Arme visible** à l'écran, avec recul, flash de bouche, animation de rechargement et de changement d'arme.
+- **Armes en 3D** (three.js) en vue subjective, avec reflets métal, recul, flash de bouche, animation de rechargement et de changement d'arme.
 - **VISER** : la caméra zoome, la dispersion diminue, viseur point rouge. Les fusils à lunette affichent une vraie lunette avec un fort grossissement.
 - **Tir** automatique (doigt maintenu), semi-auto, à verrou ou à pompe. Dispersion plus forte au tir à la hanche et en rafale.
 - **Tir à la tête** (haut de la silhouette) : dégâts multipliés, surtout au fusil de précision.
@@ -46,3 +46,7 @@ Le mode **Entraînement** permet de tester la reconnaissance sans réseau : vise
 - `index.html` : écrans (accueil, salle, jeu)
 - `style.css` : apparence
 - `app.js` : toute la logique (caméra, IA, tir, réseau, règles)
+
+## Crédits
+
+Modèles 3D d'armes : pack « Ultimate Guns » de [Quaternius](https://quaternius.com), licence CC0 (domaine public), via [shooter-asset-library](https://github.com/Touhid-HZ/shooter-asset-library). Fichiers dans `models/`.

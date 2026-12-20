@@ -38,6 +38,8 @@ export const ALL = [...WEAPONS, ...SECONDARIES];
 export const byId = id => ALL.find(w => w.id === id);
 
 // Dessin de l'arme vue à la 1re personne (profil légèrement tourné, en bas à droite)
+export const weaponImg = w => `<img src="models/${w.id}.jpg" alt="" loading="lazy">`;
+export const kind = w => (/Pistolet|Revolver/.test(w.cls) ? "pistol" : "rifle");
 export function weaponSVG(w) {
   const L = w.look, B = L.body, BR = L.barrel, c = L.color, a = L.accent;
   const x0 = 40, y0 = 60, W = x0 + B + BR + 30;
