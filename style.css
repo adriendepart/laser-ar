@@ -34,26 +34,15 @@ button:disabled{opacity:.4}
 /* JEU */
 #game{padding:0;overflow:hidden;background:#000}
 #cam,#overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#cross{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border:2px solid rgba(255,255,255,.9);border-radius:50%;pointer-events:none}
-#cross::before,#cross::after{content:"";position:absolute;background:#fff}
-#cross::before{left:50%;top:-12px;bottom:-12px;width:2px;margin-left:-1px}
-#cross::after{top:50%;left:-12px;right:-12px;height:2px;margin-top:-1px}
-#cross.lock{border-color:var(--acc);transform:scale(1.15)}
-#cross.hitm{border-color:var(--ok)}
 #flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(transparent 40%,rgba(255,30,60,.7));opacity:0;transition:opacity .35s}
 #flash.on{opacity:1;transition:none}
 #hud{position:absolute;top:max(14px,env(safe-area-inset-top));left:60px;right:60px;display:flex;align-items:center;gap:10px;text-shadow:0 1px 3px #000}
 #hpBar{flex:1;height:12px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden}
 #hpFill{height:100%;width:100%;background:var(--ok);transition:width .2s}
-#hpTxt,#ammo{font-weight:800;font-variant-numeric:tabular-nums}
 #feed{position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 34px);right:14px;text-align:right;font-size:14px;text-shadow:0 1px 3px #000}
 #feed div{margin-bottom:3px}
 #center{position:absolute;left:0;right:0;top:calc(50% + 50px);text-align:center;font-weight:800;font-size:20px;text-shadow:0 2px 6px #000;pointer-events:none}
 #score{position:absolute;left:14px;top:calc(max(14px,env(safe-area-inset-top)) + 34px);font-size:14px;text-shadow:0 1px 3px #000}
-#controls{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px}
-#btnFire{width:110px;height:110px;border-radius:50%;background:rgba(255,59,92,.85);font-size:22px;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
-#btnFire:active{transform:scale(.94)}
-#btnReload{background:rgba(20,28,36,.8)}
 .mini{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;min-height:40px;padding:6px 12px;background:rgba(20,28,36,.75);font-size:14px}
 .mini.right{left:auto;right:10px}
 #endBox{position:absolute;inset:0;background:rgba(10,15,20,.92);padding:60px 24px;overflow-y:auto}
@@ -81,3 +70,74 @@ button:disabled{opacity:.4}
 #trainBox{position:absolute;left:12px;right:12px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 124px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 #trainBox button{background:rgba(20,28,36,.85);min-height:44px}
 #trainList{font-size:13px;text-shadow:0 1px 3px #000}
+
+/* ---- FPS ---- */
+#hpTxt{font-weight:800;font-variant-numeric:tabular-nums}
+.modes{display:grid;gap:8px}
+.modes button{text-align:left;display:flex;flex-direction:column;gap:2px}
+.modes small{font-weight:400;font-size:13px;opacity:.75}
+.loadBtn{width:100%;display:flex;flex-direction:column;align-items:flex-start;background:var(--card);border:1px solid #2a3642}
+#loadout{max-width:620px;margin:0 auto}
+#loadout h2{font-size:32px;margin:6px 0}
+.wlist{display:grid;gap:8px}
+.wcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid transparent;padding:10px}
+.wcard.sel{border-color:var(--acc);background:#1b2530;color:var(--ink)}
+.wcard svg{width:120px;height:auto}
+.wcard b{display:block}
+.wcard .cls{color:var(--mut);font-size:13px;font-weight:400}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;font-size:12px;font-weight:400;color:var(--mut);margin-top:6px}
+.bars i{display:block;height:6px;margin-top:5px;background:#2a3642;border-radius:3px;overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:var(--v);background:var(--ink)}
+
+#cross{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;--g:22px}
+#cross i{position:absolute;background:#fff;box-shadow:0 0 2px #000}
+#cross i:nth-child(1){width:2px;height:12px;left:-1px;top:calc(-1*var(--g) - 12px)}
+#cross i:nth-child(2){width:2px;height:12px;left:-1px;top:var(--g)}
+#cross i:nth-child(3){height:2px;width:12px;top:-1px;left:calc(-1*var(--g) - 12px)}
+#cross i:nth-child(4){height:2px;width:12px;top:-1px;left:var(--g)}
+#cross.lock i{background:var(--acc)}
+#game.ads #cross{opacity:0}
+#dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ff3344;box-shadow:0 0 4px #ff3344;opacity:0;pointer-events:none}
+#game.ads:not(.scoped) #dot{opacity:1}
+#dot.lock{transform:scale(1.6)}
+#hitmark{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;pointer-events:none;opacity:0;background:
+ linear-gradient(45deg,transparent 46%,#fff 46%,#fff 54%,transparent 54%) ,linear-gradient(-45deg,transparent 46%,#fff 46%,#fff 54%,transparent 54%);
+ -webkit-mask:radial-gradient(circle,transparent 7px,#000 8px);mask:radial-gradient(circle,transparent 7px,#000 8px)}
+#hitmark.on{opacity:1}
+#hitmark.kill{filter:drop-shadow(0 0 2px red) hue-rotate(0deg);background-color:transparent}
+#hitmark.kill{background:
+ linear-gradient(45deg,transparent 44%,#ff2d3d 44%,#ff2d3d 56%,transparent 56%) ,linear-gradient(-45deg,transparent 44%,#ff2d3d 44%,#ff2d3d 56%,transparent 56%)}
+#cam{transform:scale(var(--zoom,1));transition:transform var(--adsT,.2s) ease-out}
+
+#weapon{position:absolute;right:-30px;bottom:150px;width:min(78vw,430px);pointer-events:none;transform-origin:100% 100%;
+ transform:rotate(-14deg) translate(0,0);transition:transform var(--adsT,.2s) ease-out}
+#gun svg{width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+#game.ads #weapon{transform:rotate(-4deg) translate(-22vw,40px) scale(1.15)}
+#game.scoped #weapon{opacity:0;transition:opacity .1s var(--adsT,.2s)}
+#weapon.kick{animation:kick .09s ease-out}
+@keyframes kick{50%{translate:6px 10px;rotate:2deg}}
+#weapon.reloading{animation:rel var(--relT,2s) ease-in-out}
+@keyframes rel{15%,80%{translate:0 140px;rotate:22deg}}
+#weapon.swap{animation:swap .5s ease-in-out}
+@keyframes swap{50%{translate:0 260px}}
+#muzzle{position:absolute;right:0;top:28%;width:70px;height:70px;margin-right:-30px;opacity:0;
+ background:radial-gradient(circle,#fff6c8 0,#ffb13b 30%,rgba(255,90,0,.4) 55%,transparent 70%)}
+#muzzle.on{opacity:1}
+#scope{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent min(42vw,42vh),#000 calc(min(42vw,42vh) + 2px))}
+#scope .ring{position:absolute;left:50%;top:50%;width:min(84vw,84vh);height:min(84vw,84vh);transform:translate(-50%,-50%);border-radius:50%;box-shadow:inset 0 0 40px 10px rgba(0,0,0,.7);
+ background:linear-gradient(#000,#000) center/2px 100% no-repeat,linear-gradient(#000,#000) center/100% 2px no-repeat}
+#scope .ring::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#ff2d3d}
+#ammoBox{position:absolute;right:16px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 120px);text-align:right;text-shadow:0 1px 4px #000;font-variant-numeric:tabular-nums}
+#ammoBox b{font-size:34px}
+#ammoBox span{font-size:16px;color:#cfd6dc;margin-left:4px}
+#ammoBox.low b{color:#ff4d5e}
+#wName{font-size:13px;color:#cfd6dc}
+#respawn{position:absolute;inset:0;display:grid;place-items:center;background:rgba(80,0,10,.55);font-size:26px;font-weight:800;text-align:center;padding:20px}
+#controls{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;gap:10px}
+#controls .col{display:flex;flex-direction:column;gap:8px}
+#controls .col button{background:rgba(20,28,36,.8);min-width:96px}
+#btnAds{width:92px;height:92px;border-radius:50%;background:rgba(20,28,36,.8);border:3px solid rgba(255,255,255,.5);margin-left:auto}
+#btnAds.on{background:rgba(255,255,255,.85);color:#0a0f14}
+#btnFire{width:110px;height:110px;border-radius:50%;background:rgba(255,59,92,.85);font-size:22px;box-shadow:0 0 0 4px rgba(255,255,255,.25);touch-action:none}
+#btnFire.held{transform:scale(.94)}
+#dmgDir{position:absolute;inset:0;pointer-events:none}

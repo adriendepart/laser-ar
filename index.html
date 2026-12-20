@@ -22,6 +22,7 @@
     <input id="code" maxlength="4" placeholder="CODE" autocapitalize="characters">
     <button id="btnJoin">Rejoindre</button>
   </div>
+  <button id="btnLoadoutHome" class="ghost">Choisir mes armes</button>
   <button id="btnTrain" class="ghost">Entraînement (tester la reconnaissance, sans réseau)</button>
   <p id="homeMsg" class="msg"></p>
   <p class="tiny">Joue dans un espace dégagé, regarde où tu marches, ne vise jamais quelqu'un qui ne joue pas.</p>
@@ -40,11 +41,15 @@
     <button id="shotBack" class="shot"><img alt=""><span>Photo de dos</span></button>
   </div>
 
+  <label>Équipement</label>
+  <button id="btnLoadout" class="loadBtn"><span id="loadPrim"></span><span id="loadSec" class="tiny"></span></button>
+
   <div id="modeBox">
     <label>Mode</label>
-    <div class="row">
-      <button data-mode="ffa" class="mode sel">Chacun pour soi</button>
-      <button data-mode="teams" class="mode">Équipes</button>
+    <div class="modes">
+      <button data-mode="ffa" class="mode sel">Mêlée générale<small>Chacun pour soi, réapparition, 1er à 10 élim.</small></button>
+      <button data-mode="tdm" class="mode">Match à mort par équipe<small>Alpha contre Bravo, réapparition, 1re à 20</small></button>
+      <button data-mode="elim" class="mode">Élimination<small>Une seule vie, dernier debout</small></button>
     </div>
   </div>
   <div id="teamBox" class="row hidden">
@@ -55,6 +60,16 @@
   <button id="btnStart" class="big">Lancer la partie</button>
   <p id="lobbyMsg" class="msg"></p>
   <button id="btnLeave" class="ghost">Quitter</button>
+</section>
+
+<!-- ÉQUIPEMENT -->
+<section id="loadout" class="screen">
+  <h2>Équipement</h2>
+  <label>Arme principale</label>
+  <div id="primList" class="wlist"></div>
+  <label>Arme secondaire</label>
+  <div id="secList" class="wlist"></div>
+  <button id="loadDone" class="big">Valider</button>
 </section>
 
 <!-- PRISE DE PHOTO -->
@@ -74,13 +89,18 @@
 <section id="game" class="screen">
   <video id="cam" playsinline muted autoplay></video>
   <canvas id="overlay"></canvas>
-  <div id="cross"></div>
+  <div id="scope" class="hidden"><div class="ring"></div></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div>
+  <div id="dot"></div>
+  <div id="hitmark"></div>
+  <div id="weapon"><div id="gun"></div><div id="muzzle"></div></div>
   <div id="flash"></div>
   <div id="hud">
     <div id="hpBar"><div id="hpFill"></div></div>
     <div id="hpTxt">100</div>
-    <div id="ammo">8 / 8</div>
   </div>
+  <div id="ammoBox"><b id="ammo">30</b><span id="reserve">/ 120</span><div id="wName"></div></div>
+  <div id="respawn" class="hidden"></div>
   <div id="feed"></div>
   <div id="center"></div>
   <div id="score" class="hidden"></div>
@@ -89,7 +109,11 @@
     <div id="trainList"></div>
   </div>
   <div id="controls">
-    <button id="btnReload">Recharger</button>
+    <div class="col">
+      <button id="btnSwap">Changer</button>
+      <button id="btnReload">Recharger</button>
+    </div>
+    <button id="btnAds">VISER</button>
     <button id="btnFire">FEU</button>
   </div>
   <button id="btnQuit" class="mini">✕</button>

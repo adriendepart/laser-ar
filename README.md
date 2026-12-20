@@ -12,6 +12,19 @@ Prototype web de laser game en réalité augmentée, à jouer entre amis avec so
 
 Le mode **Entraînement** permet de tester la reconnaissance sans réseau : vise un ami, touche « Mémoriser » (face, puis dos), puis tire. Le jeu affiche qui il reconnaît et les scores de ressemblance.
 
+## Gameplay
+
+- **Équipement** : 6 armes principales (fusil d'assaut, mitraillette, fusil à pompe, fusil tactique à lunette, fusil de précision, mitrailleuse légère) et 2 secondaires (pistolet, revolver). Stats différentes : dégâts, cadence, portée, précision, maniabilité. Tout est dans `weapons.js`.
+- **Arme visible** à l'écran, avec recul, flash de bouche, animation de rechargement et de changement d'arme.
+- **VISER** : la caméra zoome, la dispersion diminue, viseur point rouge. Les fusils à lunette affichent une vraie lunette avec un fort grossissement.
+- **Tir** automatique (doigt maintenu), semi-auto, à verrou ou à pompe. Dispersion plus forte au tir à la hanche et en rafale.
+- **Tir à la tête** (haut de la silhouette) : dégâts multipliés, surtout au fusil de précision.
+- **Distance** estimée à partir de la taille de la silhouette : au-delà de la portée de l'arme, les dégâts baissent.
+- **Chargeur + réserve**, rechargement tactique plus rapide s'il reste des balles.
+- **Vie qui se régénère** après 4 s sans être touché.
+- **Modes** : Mêlée générale (1er à 10 éliminations, réapparition), Match à mort par équipe (1re équipe à 20), Élimination (une seule vie).
+- Fil des éliminations, marqueurs de touche et d'élimination, séries.
+
 ## Comment ça marche
 
 - **Détection** : l'IA MediaPipe (modèle EfficientDet Lite0) détecte les personnes dans l'image de la caméra, directement sur le téléphone.
