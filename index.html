@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0f14">
+<title>Laser AR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ÉCRAN D'ACCUEIL -->
+<section id="home" class="screen on">
+  <h1>Laser AR</h1>
+  <p class="sub">Laser game en réalité augmentée entre amis. Chaque joueur porte un t-shirt, un dossard ou un brassard d'une couleur vive unique.</p>
+
+  <label for="name">Ton pseudo</label>
+  <input id="name" maxlength="14" autocomplete="nickname" placeholder="Pseudo">
+
+  <label>Ta couleur (ce que tu portes)</label>
+  <div id="colors" class="colors"></div>
+
+  <button id="btnCreate" class="big">Créer une partie</button>
+  <div class="row">
+    <input id="code" maxlength="4" placeholder="CODE" autocapitalize="characters">
+    <button id="btnJoin">Rejoindre</button>
+  </div>
+  <button id="btnTrain" class="ghost">Entraînement (tester la détection, sans réseau)</button>
+  <p id="homeMsg" class="msg"></p>
+  <p class="tiny">Joue dans un espace dégagé, regarde où tu marches, ne vise jamais quelqu'un qui ne joue pas.</p>
+</section>
+
+<!-- SALLE D'ATTENTE -->
+<section id="lobby" class="screen">
+  <p class="sub">Code de la partie</p>
+  <div id="lobbyCode" class="code"></div>
+  <p id="netState" class="tiny"></p>
+  <div id="modeBox">
+    <label>Mode</label>
+    <div class="row">
+      <button data-mode="ffa" class="mode sel">Chacun pour soi</button>
+      <button data-mode="teams" class="mode">Équipes</button>
+    </div>
+  </div>
+  <div id="teamBox" class="row hidden">
+    <button data-team="A" class="team sel">Équipe Alpha</button>
+    <button data-team="B" class="team">Équipe Bravo</button>
+  </div>
+  <ul id="players" class="players"></ul>
+  <button id="btnStart" class="big">Lancer la partie</button>
+  <p id="lobbyMsg" class="msg"></p>
+  <button id="btnLeave" class="ghost">Quitter</button>
+</section>
+
+<!-- JEU -->
+<section id="game" class="screen">
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="overlay"></canvas>
+  <div id="cross"></div>
+  <div id="flash"></div>
+  <div id="hud">
+    <div id="hpBar"><div id="hpFill"></div></div>
+    <div id="hpTxt">100</div>
+    <div id="ammo">8 / 8</div>
+  </div>
+  <div id="feed"></div>
+  <div id="center"></div>
+  <div id="score" class="hidden"></div>
+  <div id="controls">
+    <button id="btnReload">Recharger</button>
+    <button id="btnFire">FEU</button>
+  </div>
+  <button id="btnQuit" class="mini">✕</button>
+  <button id="btnDebug" class="mini right">Cadres</button>
+  <div id="endBox" class="hidden">
+    <h2 id="endTitle"></h2>
+    <ol id="endList"></ol>
+    <button id="btnAgain" class="big">Rejouer</button>
+    <button id="btnBack" class="ghost">Retour à la salle</button>
+  </div>
+  <div id="loading">Chargement de la caméra et de l'IA…</div>
+</section>
+
+<script src="https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
